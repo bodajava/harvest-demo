@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Abdelrhman FP&A Launcher</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b1120;--surface:#121b2e;--surface2:#1a2740;--surface3:#223354;
+  --border:rgba(148,163,184,.12);--border2:rgba(148,163,184,.22);
+  --accent:#10b981;--accent2:#059669;--accent-glow:rgba(16,185,129,.15);
+  --blue:#3b82f6;--blue2:#2563eb;
+  --danger:#ef4444;--danger-bg:rgba(239,68,68,.1);
+  --warn:#f59e0b;--warn-bg:rgba(245,158,11,.1);
+  --text:#e8f0f8;--muted:#64829e;--muted2:#93adc4;
+  --radius:12px;--radius-sm:7px;
+}
+html,body{height:100%}
+body{
+  font-family:'Segoe UI',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;
+  overflow:hidden;user-select:none;font-size:13px;
+}
+
+/* ── Titlebar ── */
+#titlebar{
+  height:44px;background:#070d1a;flex-shrink:0;
+  display:flex;align-items:center;-webkit-app-region:drag;
+  padding:0 0 0 14px;border-bottom:1px solid var(--border);
+}
+#titlebar .logo{
+  width:26px;height:26px;border-radius:7px;
+  background:linear-gradient(135deg,#10b981,#059669);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#06251b;margin-right:10px;
+}
+#titlebar .title{font-weight:600;font-size:13px}
+#titlebar .vbadge{
+  margin-left:10px;font-size:10px;color:var(--muted2);
+  background:var(--surface2);padding:2px 8px;border-radius:20px;
+  border:1px solid var(--border);
+}
+#titlebar .spacer{flex:1}
+#titlebar .wbtn{
+  -webkit-app-region:no-drag;width:44px;height:44px;border:none;
+  background:transparent;color:var(--muted);font-size:15px;cursor:pointer;
+}
+#titlebar .wbtn:hover{background:var(--surface2);color:var(--text)}
+#titlebar .wbtn.close:hover{background:#e11d48;color:#fff}
+
+/* ── Screens ── */
+.screen{flex:1;display:none;overflow:hidden}
+.screen.active{display:flex}
+
+/* ═══ ACTIVATION SCREEN ═══ */
+#screen-activate{align-items:center;justify-content:center}
+.act-card{
+  width:650px;max-width:92%;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:38px 42px;
+}
+.plan-selector{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;
+}
+.plan-card{
+  background:var(--surface2);border:2px solid var(--border);border-radius:10px;
+  padding:14px;cursor:pointer;transition:all .15s;text-align:right;direction:rtl;
+}
+.plan-card:hover{border-color:var(--border2);background:var(--surface3)}
+.plan-card.selected{border-color:var(--accent);background:var(--accent-glow)}
+.plan-card h3{font-size:12.5px;font-weight:700;margin-bottom:4px;color:var(--text)}
+.plan-card .price{font-size:15px;font-weight:800;color:var(--accent);margin-bottom:6px}
+.plan-card .details{font-size:10px;color:var(--muted2);line-height:1.4}
+
+.pay-card{
+  background:#0a1322;border:1px solid var(--border);border-radius:10px;
+  padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:16px;direction:rtl;
+}
+.pay-qr{width:80px;height:80px;background:#fff;border-radius:6px;padding:4px}
+.pay-qr img{width:100%;height:100%;object-fit:contain}
+.pay-info{flex:1;text-align:right}
+.pay-info h4{font-size:12px;font-weight:700;margin-bottom:4px}
+.pay-info p{font-size:11px;color:var(--muted2);margin-bottom:8px}
+.instapay-id-row{display:flex;gap:6px;align-items:center;direction:ltr;justify-content:flex-end}
+.instapay-id{
+  font-family:Consolas,monospace;font-size:11.5px;color:var(--text);
+  background:var(--surface2);padding:4px 8px;border-radius:4px;border:1px solid var(--border);
+}
+.act-logo{
+  width:64px;height:64px;border-radius:18px;margin:0 auto 18px;
+  background:linear-gradient(135deg,#10b981,#047857);
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;font-weight:800;color:#06251b;
+  box-shadow:0 8px 32px var(--accent-glow);
+}
+.act-card h1{text-align:center;font-size:21px;margin-bottom:6px}
+.act-card .sub{text-align:center;color:var(--muted);margin-bottom:26px;font-size:12.5px}
+.field-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.8px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:7px;display:block;
+}
+.hwid-row{display:flex;gap:8px;margin-bottom:20px}
+.hwid-box{
+  flex:1;background:#0a1322;border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:11px 13px;
+  font-family:Consolas,monospace;font-size:12px;color:var(--muted2);
+  user-select:text;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+textarea#lic-input{
+  width:100%;height:96px;background:#0a1322;color:var(--text);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px;font-family:Consolas,monospace;font-size:11.5px;
+  resize:none;margin-bottom:16px;outline:none;
+}
+textarea#lic-input:focus{border-color:var(--accent)}
+.act-err{
+  display:none;background:var(--danger-bg);border:1px solid rgba(239,68,68,.35);
+  color:#fca5a5;border-radius:var(--radius-sm);padding:10px 14px;
+  margin-bottom:14px;font-size:12px;
+}
+
+/* ═══ BOOT SCREEN ═══ */
+#screen-boot{align-items:center;justify-content:center}
+.boot-wrap{width:600px;max-width:94%}
+.boot-head{text-align:center;margin-bottom:30px}
+.boot-head .blogo{
+  width:58px;height:58px;border-radius:16px;margin:0 auto 14px;
+  background:linear-gradient(135deg,#10b981,#047857);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:800;color:#06251b;
+  box-shadow:0 8px 40px var(--accent-glow);
+}
+.boot-head h2{font-size:18px;margin-bottom:4px}
+.boot-head p{color:var(--muted);font-size:12px}
+.boot-list{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+}
+.boot-step{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 20px;border-bottom:1px solid var(--border);
+}
+.boot-step:last-child{border-bottom:none}
+.boot-step .bs-icon{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:var(--surface2);display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.boot-step .bs-body{flex:1;min-width:0}
+.boot-step .bs-name{font-weight:600;font-size:13px}
+.boot-step .bs-detail{
+  color:var(--muted);font-size:11px;margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.boot-step .bs-state{flex-shrink:0;display:flex;align-items:center;gap:8px}
+.bs-wait{color:var(--muted);font-size:11px}
+.spinner{
+  width:16px;height:16px;border-radius:50%;
+  border:2px solid var(--surface3);border-top-color:var(--accent);
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bs-ok{color:var(--accent);font-size:17px;font-weight:700}
+.bs-fail{color:var(--danger);font-size:17px;font-weight:700}
+.bs-warnmark{color:var(--warn);font-size:17px;font-weight:700}
+.boot-actions{margin-top:22px;text-align:center;min-height:44px}
+.boot-note{color:var(--muted);font-size:11.5px;margin-top:12px;text-align:center}
+
+/* ═══ DASHBOARD ═══ */
+#screen-dash{display:none}
+#screen-dash.active{display:flex}
+#sidebar{
+  width:212px;background:#0a1322;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;padding:14px 10px;
+}
+.nav-label{
+  font-size:9.5px;font-weight:700;letter-spacing:1.1px;color:var(--muted);
+  text-transform:uppercase;padding:10px 12px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:8px;cursor:pointer;
+  color:var(--muted2);font-size:13px;margin-bottom:2px;border:none;
+  background:transparent;width:100%;text-align:left;font-family:inherit;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+.nav-item .ni{width:17px;text-align:center;font-size:14px}
+#sidebar .sfill{flex:1}
+.side-status{
+  background:var(--surface);border:1px solid var(--border);border-radius:9px;
+  padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--muted2);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0}
+.dot.on{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.side-lic{
+  background:var(--surface);border:1px solid var(--border);border-radius:9px;
+  padding:10px 12px;font-size:11px;
+}
+.side-lic .lp{color:var(--accent);font-weight:700;font-size:10px;letter-spacing:.5px}
+.side-lic .ln{font-weight:600;margin-top:2px}
+.side-lic .le{color:var(--muted);margin-top:1px}
+
+#content{flex:1;overflow-y:auto;padding:28px 34px}
+.tab{display:none}
+.tab.active{display:block}
+.tab h2{font-size:19px;margin-bottom:4px}
+.tab .tsub{color:var(--muted);font-size:12.5px;margin-bottom:22px}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;
+}
+.card-label{
+  font-size:10px;font-weight:700;letter-spacing:1px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:7px;
+}
+.status-line{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.status-line .big{font-size:17px;font-weight:700}
+.uptime{color:var(--muted);font-size:12px;font-family:Consolas,monospace}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* buttons */
+.btn{
+  border:none;border-radius:9px;padding:11px 20px;font-size:13px;font-weight:600;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;transition:all .15s;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#052e22}
+.btn-primary:hover:not(:disabled){background:#34d399}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover:not(:disabled){background:var(--blue2)}
+.btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover:not(:disabled){background:var(--surface3)}
+.btn-danger{background:var(--danger-bg);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+.btn-danger:hover:not(:disabled){background:rgba(239,68,68,.2)}
+.btn-warn{background:var(--warn-bg);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.btn-warn:hover:not(:disabled){background:rgba(245,158,11,.2)}
+.btn-sm{padding:7px 14px;font-size:12px;border-radius:7px}
+.btn-full{width:100%}
+
+/* log console */
+#log-box{
+  background:#070d1a;border:1px solid var(--border);border-radius:9px;
+  height:230px;overflow-y:auto;padding:12px 14px;
+  font-family:Consolas,monospace;font-size:11px;line-height:1.75;
+  user-select:text;position:relative;
+}
+#log-box .t{color:#3d5570;margin-right:7px}
+#log-box .l-info{color:#93adc4}
+#log-box .l-ok{color:#6ee7b7}
+#log-box .l-err{color:#fca5a5}
+.log-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+
+/* backups table */
+.bk-list{border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.bk-row{
+  display:flex;align-items:center;padding:10px 14px;
+  border-bottom:1px solid var(--border);font-size:12px;
+}
+.bk-row:last-child{border-bottom:none}
+.bk-row:nth-child(odd){background:rgba(255,255,255,.015)}
+.bk-name{flex:1;font-family:Consolas,monospace;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-size{width:80px;text-align:right;color:var(--muted2)}
+.bk-date{width:150px;text-align:right;color:var(--muted);font-size:11px}
+.bk-empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+
+/* settings rows */
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--border);gap:20px;
+}
+.set-row:last-child{border-bottom:none}
+.set-info .sn{font-weight:600;font-size:13px}
+.set-info .sd{color:var(--muted);font-size:11.5px;margin-top:3px;word-break:break-all}
+/* toggle */
+.toggle{position:relative;width:44px;height:24px;flex-shrink:0;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.tslider{
+  position:absolute;inset:0;background:var(--surface3);border-radius:24px;transition:.2s;
+}
+.tslider:before{
+  content:"";position:absolute;width:18px;height:18px;border-radius:50%;
+  background:#fff;top:3px;left:3px;transition:.2s;
+}
+.toggle input:checked + .tslider{background:var(--accent)}
+.toggle input:checked + .tslider:before{transform:translateX(20px)}
+
+/* license info grid */
+.lic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lic-cell{background:#0a1322;border:1px solid var(--border);border-radius:9px;padding:13px 16px}
+.lic-cell .lk{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+.lic-cell .lv{font-size:13.5px;font-weight:600;margin-top:4px;word-break:break-all;user-select:text}
+.lic-cell .lv.mono{font-family:Consolas,monospace;font-size:11.5px}
+
+.upd-result{margin-top:14px;font-size:12.5px;display:none}
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:99;
+  background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  border-radius:10px;padding:13px 18px;font-size:12.5px;display:none;
+  box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:380px;
+}
+.toast.ok{border-color:rgba(16,185,129,.4)}
+.toast.err{border-color:rgba(239,68,68,.4)}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:5px}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+
+<!-- Titlebar -->
+<div id="titlebar">
+  <div class="logo">A</div>
+  <div class="title">Abdelrhman FP&A Launcher</div>
+  <div class="vbadge" id="ver-badge">v2.4.1</div>
+  <div class="spacer"></div>
+  <button class="wbtn" onclick="api.minimize()">─</button>
+  <button class="wbtn" onclick="api.maximize()">▢</button>
+  <button class="wbtn close" onclick="api.close()">✕</button>
+</div>
+
+<!-- ═══ ACTIVATION ═══ -->
+<div class="screen" id="screen-activate">
+  <div class="act-card">
+    <div class="act-logo">A</div>
+    <h1 style="text-align:center;margin-bottom:4px;">تفعيل برنامج Abdelrhman FP&A / Activation</h1>
+    <div class="sub" style="text-align:center;margin-bottom:20px;">اختر خطة التفعيل المناسبة وادفع عبر انيستا باي لتلقي مفتاح التفعيل / Select plan and pay via InstaPay</div>
+
+    <label class="field-label" style="text-align:right;">خطط الترخيص المتاحة / Available Plans</label>
+    <div class="plan-selector">
+      <div class="plan-card selected" id="plan-extended" onclick="selectPlan('extended')">
+        <h3 style="font-size:13px;font-weight:700;">الترخيص الممتد مدى الحياة<br><span style="font-size:11px;font-weight:normal;color:var(--muted2);">Extended Lifetime License</span></h3>
+        <div class="price">مدى الحياة / Lifetime</div>
+        <div class="details" style="font-size:9.5px;line-height:1.5;">
+          • ترخيص مدى الحياة<br>
+          • مدة الصلاحية يحددها المطور<br>
+          • مفتاح مخصص لهذا الجهاز<br>
+          <span style="color:var(--muted2);display:block;margin-top:4px;border-top:1px solid var(--border);padding-top:4px;">
+            • Lifetime access<br>
+            • Expiry is controlled by the developer<br>
+            • License is locked to this machine
+          </span>
+        </div>
+      </div>
+      <div class="plan-card" id="plan-monthly" onclick="selectPlan('monthly')">
+        <h3 style="font-size:13px;font-weight:700;">الاشتراك الشهري<br><span style="font-size:11px;font-weight:normal;color:var(--muted2);">Monthly Subscription</span></h3>
+        <div class="price">شهري / Monthly</div>
+        <div class="details" style="font-size:9.5px;line-height:1.5;">
+          • وصول لمدة شهر<br>
+          • قابل للتجديد بمفتاح جديد<br>
+          <span style="color:var(--muted2);display:block;margin-top:12px;border-top:1px solid var(--border);padding-top:4px;">
+            • One month of access<br>
+            • Renewable with a new license key
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-qr">
+        <img src="instapay_qr.png" alt="InstaPay QR Code">
+      </div>
+      <div class="pay-info">
+        <h4 style="font-size:12.5px;">الدفع عبر InstaPay / Pay via InstaPay</h4>
+        <p style="font-size:10.5px;">امسح الكود أو حول للمعرف أدناه / Scan QR or transfer to:</p>
+        <div class="instapay-id-row">
+          <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:10.5px;" onclick="copyInstaPayId()">نسخ / Copy</button>
+          <span class="instapay-id" id="instapay-id-val">your-instapay-id@instapay</span>
+        </div>
+      </div>
+    </div>
+
+    <label class="field-label" style="text-align:right;">المعرف الخاص بجهازك (Machine ID)</label>
+    <div class="hwid-row" style="margin-bottom:16px;">
+      <div class="hwid-box" id="hwid-box">loading…</div>
+      <button class="btn btn-ghost btn-sm" onclick="copyHwid()">نسخ / Copy</button>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <button class="btn btn-blue btn-full" onclick="sendWhatsAppRequest()">💬 أرسل كود التفعيل عبر WhatsApp / Request Key via WhatsApp</button>
+    </div>
+
+    <label class="field-label" style="text-align:right;">أدخل مفتاح التفعيل (License Key)</label>
+    <textarea id="lic-input" placeholder="ألصق مفتاح التفعيل هنا بعد استلامه... / Paste license key here..." spellcheck="false" style="height:60px;margin-bottom:12px;text-align:left;"></textarea>
+
+    <div class="act-err" id="act-err" style="text-align:right;direction:rtl;"></div>
+    <button class="btn btn-primary btn-full" id="btn-activate" onclick="activate()">تفعيل البرنامج الآن / Activate Now</button>
+  </div>
+</div>
+
+<!-- ═══ BOOT SEQUENCE ═══ -->
+<div class="screen" id="screen-boot">
+  <div class="boot-wrap">
+    <div class="boot-head">
+      <div class="blogo">A</div>
+      <h2>Preparing Abdelrhman FP&A</h2>
+      <p>Checking components and starting services…</p>
+    </div>
+
+    <div class="boot-list" id="boot-list">
+      <div class="boot-step" data-step="license">
+        <div class="bs-icon">🔑</div>
+        <div class="bs-body">
+          <div class="bs-name">License</div>
+          <div class="bs-detail" id="bd-license">Verifying activation…</div>
+        </div>
+        <div class="bs-state" id="bstate-license"><span class="bs-wait">waiting</span></div>
+      </div>
+      <div class="boot-step" data-step="runtime">
+        <div class="bs-icon">⚙️</div>
+        <div class="bs-body">
+          <div class="bs-name">Runtime Engine</div>
+          <div class="bs-detail" id="bd-runtime">Built-in Node.js runtime</div>
+        </div>
+        <div class="bs-state" id="bstate-runtime"><span class="bs-wait">waiting</span></div>
+      </div>
+      <div class="boot-step" data-step="backend">
+        <div class="bs-icon">🗄️</div>
+        <div class="bs-body">
+          <div class="bs-name">Server Files</div>
+          <div class="bs-detail" id="bd-backend">Backend application bundle</div>
+        </div>
+        <div class="bs-state" id="bstate-backend"><span class="bs-wait">waiting</span></div>
+      </div>
+      <div class="boot-step" data-step="frontend">
+        <div class="bs-icon">🖥️</div>
+        <div class="bs-body">
+          <div class="bs-name">Web Application</div>
+          <div class="bs-detail" id="bd-frontend">Frontend interface bundle</div>
+        </div>
+        <div class="bs-state" id="bstate-frontend"><span class="bs-wait">waiting</span></div>
+      </div>
+      <div class="boot-step" data-step="database">
+        <div class="bs-icon">💾</div>
+        <div class="bs-body">
+          <div class="bs-name">Database Service</div>
+          <div class="bs-detail" id="bd-database">MySQL / MariaDB connection</div>
+        </div>
+        <div class="bs-state" id="bstate-database"><span class="bs-wait">waiting</span></div>
+      </div>
+      <div class="boot-step" data-step="chrome">
+        <div class="bs-icon">🌐</div>
+        <div class="bs-body">
+          <div class="bs-name">Google Chrome</div>
+          <div class="bs-detail" id="bd-chrome">Primary browser for the app</div>
+        </div>
+        <div class="bs-state" id="bstate-chrome"><span class="bs-wait">waiting</span></div>
+      </div>
+      <div class="boot-step" data-step="server">
+        <div class="bs-icon">🚀</div>
+        <div class="bs-body">
+          <div class="bs-name">Application Server</div>
+          <div class="bs-detail" id="bd-server">Start server &amp; open the app</div>
+        </div>
+        <div class="bs-state" id="bstate-server"><span class="bs-wait">waiting</span></div>
+      </div>
+    </div>
+
+    <div class="boot-actions" id="boot-actions"></div>
+    <div class="boot-note" id="boot-note"></div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div class="screen" id="screen-dash">
+  <div id="sidebar">
+    <div class="nav-label">Control</div>
+    <button class="nav-item active" data-tab="server" onclick="switchTab('server')"><span class="ni">⚡</span>Server</button>
+    <button class="nav-item" data-tab="database" onclick="switchTab('database')"><span class="ni">💾</span>Database</button>
+    <button class="nav-item" data-tab="updates" onclick="switchTab('updates')"><span class="ni">↻</span>Updates</button>
+    <div class="nav-label">System</div>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')"><span class="ni">⚙</span>Settings</button>
+    <button class="nav-item" data-tab="license" onclick="switchTab('license')"><span class="ni">🔑</span>License</button>
+    <div class="sfill"></div>
+    <div class="side-status"><span class="dot" id="side-dot"></span><span id="side-status-txt">Server stopped</span></div>
+    <div class="side-lic" id="side-lic" style="display:none">
+      <div class="lp" id="sl-plan">—</div>
+      <div class="ln" id="sl-name">—</div>
+      <div class="le" id="sl-exp">—</div>
+    </div>
+  </div>
+
+  <div id="content">
+    <!-- SERVER TAB -->
+    <div class="tab active" id="tab-server">
+      <h2>Server Control</h2>
+      <div class="tsub">Start, stop and monitor the application server</div>
+
+      <div class="card">
+        <div class="card-label">Status</div>
+        <div class="status-line">
+          <span class="dot" id="srv-dot"></span>
+          <span class="big" id="srv-status">Stopped</span>
+          <span class="uptime" id="srv-uptime"></span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-start" onclick="startSrv()">▶ Start Server</button>
+          <button class="btn btn-ghost" id="btn-stop" onclick="stopSrv()" disabled>■ Stop Server</button>
+          <button class="btn btn-blue" onclick="api.openApp()">🌐 Open in Chrome</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="log-head">
+          <div class="card-label" style="margin:0">Server Log</div>
+          <button class="btn btn-ghost btn-sm" onclick="saveLog()">💾 Save Log</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearLog()">Clear</button>
+        </div>
+        <div id="log-box"></div>
+      </div>
+    </div>
+
+    <!-- DATABASE TAB -->
+    <div class="tab" id="tab-database">
+      <h2>Database Tools</h2>
+      <div class="tsub">Backup, restore and manage the application database</div>
+
+      <div class="card">
+        <div class="card-label">Actions</div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="dbBackup()">💾 Backup Now</button>
+          <button class="btn btn-blue" onclick="dbExport()">⬇ Export SQL…</button>
+          <button class="btn btn-warn" onclick="dbRestore()">⬆ Restore from file…</button>
+          <button class="btn btn-danger" onclick="dbReset()">⚠ Reset Database</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Maintenance</div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btn-repair" onclick="dbRepair()">🔧 Check &amp; Repair Tables</button>
+          <button class="btn btn-ghost" id="btn-optimize" onclick="dbOptimize()">⚡ Optimize Tables</button>
+        </div>
+        <div id="repair-out" style="display:none;margin-top:12px;background:#070d1a;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:11px;color:var(--muted2);max-height:140px;overflow-y:auto;user-select:text"></div>
+      </div>
+
+      <div class="card">
+        <div class="log-head">
+          <div class="card-label" style="margin:0">Backups Manager</div>
+          <button class="btn btn-ghost btn-sm" onclick="api.openBackupDir()">Open Folder</button>
+        </div>
+        <div class="bk-list" id="bk-list"><div class="bk-empty">Loading…</div></div>
+      </div>
+    </div>
+
+    <!-- UPDATES TAB -->
+    <div class="tab" id="tab-updates">
+      <h2>Updates</h2>
+      <div class="tsub">Check for new versions on GitHub</div>
+      <div class="card">
+        <div class="card-label">Version</div>
+        <div style="font-size:15px;margin-bottom:16px">Current version: <b id="upd-current">v2.4.1</b></div>
+        <button class="btn btn-blue" id="btn-check-upd" onclick="checkUpd()">Check for Updates</button>
+        <div class="upd-result" id="upd-result"></div>
+        <div id="upd-dl" style="display:none;margin-top:14px">
+          <button class="btn btn-primary" id="btn-dl-upd" onclick="dlUpdate()">⬇ Download &amp; Install Update</button>
+          <div id="upd-bar-wrap" style="display:none;margin-top:12px">
+            <div style="background:#0a1322;border:1px solid var(--border);border-radius:8px;height:14px;overflow:hidden">
+              <div id="upd-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#10b981,#34d399);transition:width .3s"></div>
+            </div>
+            <div id="upd-bar-txt" style="color:var(--muted2);font-size:11.5px;margin-top:6px;font-family:Consolas,monospace"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="tab" id="tab-settings">
+      <h2>Settings</h2>
+      <div class="tsub">Launcher configuration</div>
+
+      <div class="card">
+        <div class="set-row">
+          <div class="set-info">
+            <div class="sn" id="lbl-autostart">Start at login</div>
+            <div class="sd">Launch automatically and start the server when you sign in</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="tgl-autostart" onchange="toggleAutostart(this.checked)">
+            <span class="tslider"></span>
+          </label>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="sn">Backend Location</div>
+            <div class="sd" id="set-backend-path">—</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="pickBackend()">Change…</button>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="sn">Component Check</div>
+            <div class="sd">Re-run the startup component verification</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="rerunBoot()">Run Check</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Automatic Backups</div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="sn">Backup on every launch</div>
+            <div class="sd">Take a database backup automatically each time the server starts</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="tgl-bk-start" onchange="saveBackupCfg()">
+            <span class="tslider"></span>
+          </label>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="sn">Daily backup</div>
+            <div class="sd">Take an additional backup every 24 hours while running</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="tgl-bk-daily" onchange="saveBackupCfg()">
+            <span class="tslider"></span>
+          </label>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="sn">Backups to keep</div>
+            <div class="sd">Older backups beyond this number are deleted automatically</div>
+          </div>
+          <select id="sel-bk-keep" onchange="saveBackupCfg()" class="btn btn-ghost btn-sm" style="min-width:90px">
+            <option value="10">10</option>
+            <option value="30">30</option>
+            <option value="60">60</option>
+            <option value="120">120</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <div class="set-info">
+            <div class="sn">Test automatic backup</div>
+            <div class="sd">Run an automatic-style backup right now</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="testAutoBackup(this)">Backup Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">About</div>
+        <div style="color:var(--muted2);font-size:12.5px;line-height:2">
+          Abdelrhman FP&A — Financial Planning &amp; Analysis<br>
+          Launcher <b id="about-ver">v2.4.1</b> · Web App <b id="about-webver">v2.4.1</b><br>
+          © 2026 Abdelrhman — All rights reserved
+        </div>
+      </div>
+    </div>
+
+    <!-- LICENSE TAB -->
+    <div class="tab" id="tab-license">
+      <h2>License</h2>
+      <div class="tsub">Your activation details</div>
+
+      <div class="card">
+        <div class="card-label">License Information</div>
+        <div class="lic-grid" id="lic-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Danger Zone</div>
+        <div class="btn-row">
+          <button class="btn btn-danger" onclick="deactivate()">Deactivate this machine</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═════════ State ═════════ */
+let hwid = '';
+let uptimeSec = 0;
+let uptimeTimer = null;
+let serverRunning = false;
+let bootDone = false;
+
+const $ = (id) => document.getElementById(id);
+
+/* ═════════ Helpers ═════════ */
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('screen-' + name).classList.add('active');
+}
+function toast(msg, cls){
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + (cls || '');
+  t.style.display = 'block';
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.style.display = 'none', 4200);
+}
+function fmtSize(b){
+  if (b > 1048576) return (b/1048576).toFixed(1) + ' MB';
+  if (b > 1024)    return (b/1024).toFixed(0) + ' KB';
+  return b + ' B';
+}
+function fmtUptime(s){
+  const h = String(Math.floor(s/3600)).padStart(2,'0');
+  const m = String(Math.floor((s%3600)/60)).padStart(2,'0');
+  const x = String(s%60).padStart(2,'0');
+  return `${h}:${m}:${x}`;
+}
+function logLine(msg, level){
+  const box = $('log-box');
+  const ts  = new Date().toTimeString().slice(0,8);
+  const div = document.createElement('div');
+  div.innerHTML = `<span class="t">[${ts}]</span><span class="l-${level||'info'}"></span>`;
+  div.querySelector('span:last-child').textContent = msg;
+  box.appendChild(div);
+  while (box.childNodes.length > 400) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+}
+async function saveLog(){
+  const text = Array.from(document.querySelectorAll('#log-box > div')).map(d => d.textContent).join('\n');
+  const r = await api.saveLogs(text);
+  if (r.success) toast('Log saved: ' + r.file, 'ok');
+  else if (r.message !== 'Cancelled') toast('Save failed: ' + r.message, 'err');
+}
+function clearLog(){ $('log-box').innerHTML = ''; }
+
+/* ═════════ Boot step UI ═════════ */
+function stepSpin(step){ $('bstate-'+step).innerHTML = '<div class="spinner"></div>'; }
+function stepOk(step, detail){
+  $('bstate-'+step).innerHTML = '<span class="bs-ok">✓</span>';
+  if (detail) $('bd-'+step).textContent = detail;
+}
+function stepFail(step, detail){
+  $('bstate-'+step).innerHTML = '<span class="bs-fail">✕</span>';
+  if (detail) $('bd-'+step).textContent = detail;
+}
+function stepWarn(step, detail){
+  $('bstate-'+step).innerHTML = '<span class="bs-warnmark">!</span>';
+  if (detail) $('bd-'+step).textContent = detail;
+}
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+/* ═════════ Init ═════════ */
+async function init(){
+  const v = await api.getAppVersion();
+  $('ver-badge').textContent  = 'v' + v;
+  $('upd-current').textContent = 'v' + v;
+  $('about-ver').textContent   = 'v' + v;
+  $('about-webver').textContent = 'v' + v;
+
+  hwid = await api.getHwid();
+  $('hwid-box').textContent = hwid;
+
+  await attachListenersOnce();
+
+  const lic = await api.loadAndVerifyLicense();
+  if (!lic.valid) {
+    showScreen('activate');
+    return;
+  }
+  fillLicenseUI(lic.license);
+
+  // If server is already running (re-opened window), skip boot
+  const st = await api.serverStatus();
+  if (st.running) {
+    serverRunning = true; uptimeSec = st.uptime || 0;
+    applyServerState(true);
+    bootDone = true;
+    showScreen('dash');
+    refreshSettings(); refreshBackups();
+    return;
+  }
+  runBoot();
+}
+
+/* ═════════ Boot sequence ═════════ */
+async function runBoot(){
+  showScreen('boot');
+  $('boot-actions').innerHTML = '';
+  $('boot-note').textContent = '';
+
+  // reset steps
+  ['license','runtime','backend','frontend','database','chrome','server'].forEach(s => {
+    $('bstate-'+s).innerHTML = '<span class="bs-wait">waiting</span>';
+  });
+
+  // 1. license (already verified to get here)
+  stepSpin('license'); await wait(350);
+  stepOk('license', 'License verified — activated on this machine');
+
+  // 2. components
+  stepSpin('runtime');
+  const comp = await api.checkComponents();
+  await wait(300);
+  stepOk('runtime', comp.runtime.detail);
+
+  stepSpin('backend'); await wait(280);
+  comp.backend.ok ? stepOk('backend', comp.backend.detail) : stepFail('backend', comp.backend.detail);
+
+  stepSpin('frontend'); await wait(280);
+  comp.frontend.ok ? stepOk('frontend', comp.frontend.detail) : stepFail('frontend', comp.frontend.detail);
+
+  // Database: actually start/init it (embedded MariaDB) — may take ~20s on first run
+  stepSpin('database');
+  if (comp.database.embedded) $('bd-database').textContent = 'Starting embedded MariaDB…';
+  const db = await api.dbEnsure();
+  db.ok ? stepOk('database', db.detail) : stepFail('database', db.detail);
+
+  stepSpin('chrome'); await wait(280);
+  comp.chrome.ok ? stepOk('chrome', comp.chrome.detail) : stepWarn('chrome', comp.chrome.detail);
+
+  // Blocking problems?
+  if (!comp.backend.ok || !comp.frontend.ok) {
+    $('boot-note').textContent = 'Application files are missing. Please reinstall Abdelrhman FP&A.';
+    $('boot-actions').innerHTML =
+      '<button class="btn btn-ghost" onclick="openDash()">Open Dashboard</button>';
+    return;
+  }
+
+  const actions = [];
+  if (!db.ok && !db.embedded) {
+    actions.push('<button class="btn btn-warn" onclick="dlMaria()">⬇ Download MariaDB</button>');
+  }
+  if (!comp.chrome.ok) {
+    actions.push('<button class="btn btn-blue" onclick="dlChrome(this)">⬇ '
+      + (api.isWindows ? 'Install Google Chrome' : 'Get Google Chrome') + '</button>');
+  }
+  if (!db.ok || actions.length) {
+    actions.push('<button class="btn btn-ghost" onclick="runBoot()">↻ Re-check</button>');
+    if (db.ok) {
+      // only chrome missing → allow continue with default browser
+      actions.push('<button class="btn btn-primary" onclick="bootStartServer()">Continue anyway →</button>');
+      $('boot-note').textContent = 'Chrome is recommended. The app will open in your default browser instead.';
+    } else {
+      $('boot-note').textContent = db.embedded
+        ? 'The database failed to start — press Re-check to try again.'
+        : api.isWindows
+          ? 'A MySQL/MariaDB database service is required to run the application.'
+          : 'MariaDB is required. Install it (' + (api.isMac ? 'brew install mariadb' : 'via your package manager') + '), then press Re-check.';
+      actions.push('<button class="btn btn-primary" onclick="bootStartServer()">Try anyway →</button>');
+    }
+    $('boot-actions').innerHTML = actions.join(' ');
+    return;
+  }
+
+  // all good → start server
+  bootStartServer();
+}
+
+async function bootStartServer(){
+  $('boot-actions').innerHTML = '';
+  $('boot-note').textContent = '';
+  stepSpin('server');
+  $('bd-server').textContent = 'Starting application server…';
+  await api.serverStart();
+
+  // wait until running (event will fire) — with timeout fallback
+  let waited = 0;
+  const iv = setInterval(async () => {
+    waited += 1000;
+    if (serverRunning) {
+      clearInterval(iv);
+      stepOk('server', 'Server online — opening app in browser');
+      await wait(900);
+      openDash();
+      return;
+    }
+    if (waited >= 45000) {
+      clearInterval(iv);
+      stepFail('server', 'Server did not start — check the log in the dashboard');
+      $('boot-actions').innerHTML =
+        '<button class="btn btn-ghost" onclick="runBoot()">↻ Retry</button> ' +
+        '<button class="btn btn-primary" onclick="openDash()">Open Dashboard</button>';
+    }
+  }, 1000);
+}
+
+function openDash(){
+  bootDone = true;
+  showScreen('dash');
+  refreshSettings();
+  refreshBackups();
+}
+function rerunBoot(){ showScreen('boot'); runBoot(); }
+
+async function dlChrome(btn){
+  const label = btn.textContent;
+  // Only Windows fetches and runs an installer directly; elsewhere the main
+  // process just opens the Chrome download page.
+  btn.disabled = true; btn.textContent = api.isWindows ? 'Downloading…' : 'Opening…';
+  const r = await api.installChrome();
+  btn.disabled = false; btn.textContent = label;
+  if (r.success) {
+    toast(api.isWindows
+      ? 'Chrome installer launched — complete the setup, then press Re-check'
+      : 'Chrome download page opened — install it, then press Re-check', 'ok');
+  } else {
+    toast('Failed: ' + r.message, 'err');
+  }
+}
+function dlMaria(){
+  api.openMariaDbDownload();
+  toast('MariaDB download page opened — install it, then press Re-check', 'ok');
+}
+
+/* ═════════ Activation ═════════ */
+let selectedPlan = 'extended';
+
+function selectPlan(plan) {
+  selectedPlan = plan;
+  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+  $('plan-' + plan).classList.add('selected');
+}
+
+function copyInstaPayId() {
+  const idVal = $('instapay-id-val').textContent.trim();
+  api.copyText(idVal);
+  toast('InstaPay ID copied', 'ok');
+}
+
+function sendWhatsAppRequest() {
+  const planAr = selectedPlan === 'extended' ? 'الترخيص الممتد مدى الحياة' : 'الاشتراك الشهري';
+  const planEn = selectedPlan === 'extended' ? 'Extended Lifetime License' : 'Monthly Subscription';
+  const text = `السلام عليكم، أريد تفعيل برنامج Abdelrhman FP&A.
+Hello, I would like to activate Abdelrhman FP&A.
+
+المعرف الخاص بي / Machine ID:
+${hwid}
+
+نوع الترخيص / Selected Plan:
+- ${planAr}
+- ${planEn}`;
+
+  const link = `https://wa.me/000000000000?text=${encodeURIComponent(text)}`;
+  api.openUrl(link);
+}
+
+function copyHwid(){ api.copyText(hwid); toast('Machine ID copied', 'ok'); }
+
+async function activate(){
+  const key = $('lic-input').value.trim();
+  const err = $('act-err');
+  err.style.display = 'none';
+  if (!key) { err.textContent = 'Please paste your license key.'; err.style.display = 'block'; return; }
+  $('btn-activate').disabled = true;
+  const r = await api.activateLicense(key);
+  $('btn-activate').disabled = false;
+  if (r.valid) {
+    fillLicenseUI(r.license);
+    toast('License activated successfully!', 'ok');
+    runBoot();
+  } else {
+    err.textContent = r.reason || 'Invalid license key.';
+    err.style.display = 'block';
+  }
+}
+
+function mapPlanIndex(plan) {
+  if (plan === 'extended') return 'الممتد مدى الحياة / Extended Lifetime';
+  if (plan === 'monthly') return 'الاشتراك الشهري / Monthly Subscription';
+  return (plan || 'Pro').toUpperCase();
+}
+
+function fillLicenseUI(lic){
+  if (!lic) return;
+  $('side-lic').style.display = 'block';
+  $('sl-plan').textContent = mapPlanIndex(lic.plan);
+  $('sl-name').textContent = lic.customerName || lic.name || '—';
+  $('sl-exp').textContent  = lic.expiryDate ? ('Expires ' + lic.expiryDate) : 'Lifetime';
+
+  const cells = [
+    ['Plan',      mapPlanIndex(lic.plan)],
+    ['Customer',  lic.customerName || lic.name || '—'],
+    ['Email',     lic.email || '—'],
+    ['Expiry',    lic.expiryDate || 'Lifetime — never expires'],
+    ['Machine ID',hwid, 'mono'],
+    ['Issued',    lic.issuedAt ? new Date(lic.issuedAt).toLocaleDateString() : '—'],
+  ];
+  $('lic-grid').innerHTML = cells.map(([k,v,cls]) =>
+    `<div class="lic-cell"><div class="lk">${k}</div><div class="lv ${cls||''}"></div></div>`
+  ).join('');
+  document.querySelectorAll('#lic-grid .lv').forEach((el, i) => el.textContent = cells[i][1]);
+}
+
+async function deactivate(){
+  if (!confirm('Deactivate the license on this machine?\nYou will need the key to activate again.')) return;
+  await api.deactivateLicense();
+  serverRunning = false;
+  await api.serverStop();
+  location.reload();
+}
+
+/* ═════════ Server events ═════════ */
+async function attachListenersOnce(){
+  const attached = await api.getListenersAttached();
+  if (attached) return;
+  await api.setListenersAttached();
+
+  api.onServerStatus((d) => {
+    serverRunning = d.running;
+    uptimeSec = d.uptime || 0;
+    applyServerState(d.running);
+  });
+  api.onServerLog((d) => logLine(d.msg, d.level));
+  api.onUpdateProgress((d) => onUpdProgress(d));
+}
+
+function applyServerState(running){
+  $('srv-dot').className   = 'dot' + (running ? ' on' : '');
+  $('side-dot').className  = 'dot' + (running ? ' on' : '');
+  $('srv-status').textContent      = running ? 'Running' : 'Stopped';
+  $('side-status-txt').textContent = running ? 'Server running' : 'Server stopped';
+  $('btn-start').disabled = running;
+  $('btn-stop').disabled  = !running;
+
+  clearInterval(uptimeTimer);
+  if (running) {
+    $('srv-uptime').textContent = '· up ' + fmtUptime(uptimeSec);
+    uptimeTimer = setInterval(() => {
+      uptimeSec++;
+      $('srv-uptime').textContent = '· up ' + fmtUptime(uptimeSec);
+    }, 1000);
+  } else {
+    $('srv-uptime').textContent = '';
+  }
+}
+
+async function startSrv(){ await api.serverStart(); }
+async function stopSrv(){ await api.serverStop(); }
+
+/* ═════════ Tabs ═════════ */
+function switchTab(name){
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  $('tab-' + name).classList.add('active');
+  if (name === 'database') refreshBackups();
+  if (name === 'settings') refreshSettings();
+}
+
+/* ═════════ Database ═════════ */
+async function refreshBackups(){
+  const list = await api.listBackups();
+  const box  = $('bk-list');
+  if (!list.length) { box.innerHTML = '<div class="bk-empty">No backups yet</div>'; return; }
+  box.innerHTML = list.map((b, i) => `
+    <div class="bk-row">
+      <div class="bk-name"></div>
+      <div class="bk-size">${fmtSize(b.size)}</div>
+      <div class="bk-date">${new Date(b.mtime).toLocaleString()}</div>
+      <button class="btn btn-ghost btn-sm" style="margin-left:8px" onclick="restoreBk(${i})">Restore</button>
+      <button class="btn btn-danger btn-sm" style="margin-left:6px" onclick="deleteBk(${i})">✕</button>
+    </div>`).join('');
+  box.querySelectorAll('.bk-name').forEach((el, i) => el.textContent = list[i].name);
+  window._bkList = list;
+}
+
+async function restoreBk(i){
+  const b = (window._bkList || [])[i];
+  if (!b) return;
+  if (!confirm(`Restore database from:\n${b.name}\n\nCurrent data will be overwritten. Continue?`)) return;
+  toast('Restoring…');
+  const r = await api.restoreBackup(b.name);
+  if (r.success) toast('Database restored ✓', 'ok');
+  else toast('Restore failed: ' + r.message, 'err');
+}
+
+async function deleteBk(i){
+  const b = (window._bkList || [])[i];
+  if (!b) return;
+  if (!confirm(`Delete backup file?\n${b.name}`)) return;
+  const r = await api.deleteBackup(b.name);
+  if (r.success) { toast('Backup deleted', 'ok'); refreshBackups(); }
+  else toast('Delete failed: ' + r.message, 'err');
+}
+
+async function dbRepair(){
+  const btn = $('btn-repair'); const out = $('repair-out');
+  btn.disabled = true; btn.textContent = 'Checking…';
+  const r = await api.dbRepair();
+  btn.disabled = false; btn.textContent = '🔧 Check & Repair Tables';
+  out.style.display = 'block';
+  if (r.success) {
+    out.textContent = `${r.checked} tables checked. ` +
+      (r.issues.length ? `Issues:\n${r.issues.join('\n')}` : 'All tables OK ✓');
+    toast('Repair finished ✓', 'ok');
+  } else {
+    out.textContent = 'Repair failed: ' + r.message;
+    toast('Repair failed', 'err');
+  }
+}
+
+async function dbOptimize(){
+  const btn = $('btn-optimize'); const out = $('repair-out');
+  btn.disabled = true; btn.textContent = 'Optimizing…';
+  const r = await api.dbOptimize();
+  btn.disabled = false; btn.textContent = '⚡ Optimize Tables';
+  out.style.display = 'block';
+  if (r.success) { out.textContent = r.output || 'Optimization finished ✓'; toast('Optimized ✓', 'ok'); }
+  else { out.textContent = 'Optimize failed: ' + r.message; toast('Optimize failed', 'err'); }
+}
+
+async function dbBackup(){
+  toast('Creating backup…');
+  const r = await api.dbBackup();
+  if (r.success) { toast('Backup created ✓', 'ok'); refreshBackups(); }
+  else toast('Backup failed: ' + r.message, 'err');
+}
+async function dbExport(){
+  const r = await api.dbExport();
+  if (r.success) toast('Exported to ' + r.file, 'ok');
+  else if (r.message !== 'Cancelled') toast('Export failed: ' + r.message, 'err');
+}
+async function dbRestore(){
+  if (!confirm('Restoring will overwrite current data. Continue?')) return;
+  const r = await api.dbRestore();
+  if (r.success) toast('Database restored ✓', 'ok');
+  else if (r.message !== 'Cancelled') toast('Restore failed: ' + r.message, 'err');
+}
+async function dbReset(){
+  if (!confirm('⚠ This deletes ALL data and recreates an empty database.\nA safety backup is created first. Continue?')) return;
+  toast('Resetting database…');
+  const r = await api.dbDelete();
+  if (r.success) { toast('Database reset ✓ (backup saved)', 'ok'); refreshBackups(); }
+  else toast('Reset failed: ' + r.message, 'err');
+}
+
+/* ═════════ Updates ═════════ */
+async function checkUpd(){
+  const btn = $('btn-check-upd'); const out = $('upd-result');
+  btn.disabled = true; btn.textContent = 'Checking…';
+  const r = await api.checkUpdate();
+  btn.disabled = false; btn.textContent = 'Check for Updates';
+  out.style.display = 'block';
+  $('upd-dl').style.display = 'none';
+  if (r.error === 'rate-limit') {
+    out.innerHTML = '<div style="color:var(--danger);font-size:12px;line-height:1.5;direction:rtl;text-align:right;">' +
+                    '⚠️ عذرًا، تم تجاوز حد استدعاءات GitHub (API Rate Limit) لهذا الجهاز. يرجى المحاولة لاحقاً بعد ساعة أو تنزيل التحديث يدوياً.<br>' +
+                    '<span style="direction:ltr;unicode-bidi:embed;display:block;text-align:left;color:var(--muted2);margin-top:4.5px;">GitHub API rate limit exceeded. Please try again later or check the releases page.</span></div>';
+  } else if (r.hasUpdate) {
+    let html = `🎉 New version <b>${r.version}</b> available! ` +
+      `<a href="#" style="color:var(--blue)" onclick="api.openUrl('${r.url}');return false">View release →</a>`;
+    if (r.notes) html += `<div style="color:var(--muted2);margin-top:8px;white-space:pre-line;font-size:12px">${r.notes.replace(/</g,'&lt;')}</div>`;
+    out.innerHTML = html;
+    if (r.downloadable) {
+      $('upd-dl').style.display = 'block';
+      $('btn-dl-upd').disabled = false;
+      $('btn-dl-upd').textContent = `⬇ Download & Install ${r.version} (${r.assetSizeMb} MB)`;
+      $('upd-bar-wrap').style.display = 'none';
+    } else {
+      out.innerHTML += '<div style="color:var(--warn);margin-top:8px;font-size:12px">No installer attached to this release — download it from the release page.</div>';
+    }
+  } else {
+    out.textContent = '✓ You are on the latest version (v' + r.current + ')';
+  }
+}
+
+async function dlUpdate(){
+  const btn = $('btn-dl-upd');
+  btn.disabled = true; btn.textContent = 'Downloading…';
+  $('upd-bar-wrap').style.display = 'block';
+  const r = await api.downloadUpdate();
+  if (!r.success) {
+    btn.disabled = false; btn.textContent = '⬇ Download & Install Update';
+    toast('Update failed: ' + r.message, 'err');
+  }
+  // On success the installer launches and this app closes automatically
+}
+
+function onUpdProgress(d){
+  if (d.error) {
+    $('upd-bar-txt').textContent = 'Error: ' + d.error;
+    return;
+  }
+  $('upd-bar').style.width = (d.pct || 0) + '%';
+  if (d.done) {
+    $('upd-bar-txt').textContent = 'Download complete — installer starting, launcher will close…';
+  } else {
+    $('upd-bar-txt').textContent = `${d.pct}%  (${d.gotMb} / ${d.totalMb} MB)`;
+  }
+}
+
+/* ═════════ Settings ═════════ */
+async function refreshSettings(){
+  $('tgl-autostart').checked = await api.getAutoStart();
+  $('set-backend-path').textContent = await api.getBackendDir();
+  const cfg = await api.getConfig();
+  $('tgl-bk-start').checked = cfg.backupOnStart !== false;
+  $('tgl-bk-daily').checked = cfg.dailyBackup !== false;
+  $('sel-bk-keep').value = String(cfg.backupRetention ?? 30);
+}
+function autostartLabel(){
+  return api.isWindows ? 'Windows' : api.isMac ? 'macOS' : 'your desktop session';
+}
+async function toggleAutostart(on){
+  await api.setAutoStart(on);
+  toast(on ? 'Will start with ' + autostartLabel() : 'Autostart disabled', 'ok');
+}
+async function pickBackend(){
+  const p = await api.pickBackendDir();
+  if (p) { $('set-backend-path').textContent = p; toast('Backend path updated', 'ok'); }
+}
+async function saveBackupCfg(){
+  await api.saveConfig({
+    backupOnStart: $('tgl-bk-start').checked,
+    dailyBackup: $('tgl-bk-daily').checked,
+    backupRetention: Number($('sel-bk-keep').value),
+  });
+  toast('Backup settings saved', 'ok');
+}
+async function testAutoBackup(btn){
+  btn.disabled = true; btn.textContent = 'Backing up…';
+  await api.backupNowAuto();
+  btn.disabled = false; btn.textContent = 'Backup Now';
+  toast('Automatic backup completed ✓', 'ok');
+  refreshBackups();
+}
+
+init();
+</script>
+</body>
+</html>

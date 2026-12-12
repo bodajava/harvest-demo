@@ -1,0 +1,35 @@
+{
+  "name": "abdelrhman-fpa-launcher",
+  "version": "2.4.1",
+  "description": "Abdelrhman FP&A \u2014 Launcher & License Manager",
+  "main": "dist/main.js",
+  "private": true,
+  "scripts": {
+    "dev": "tsc && electron dist/main.js",
+    "admin": "tsc && electron dist/admin-main.js",
+    "build": "tsc",
+    "dist:launcher": "npm run build && electron-builder --config electron-builder.launcher.json",
+    "dist:admin": "npm run build && electron-builder --config electron-builder.admin.json",
+    "dist:all": "npm run dist:launcher && npm run dist:admin",
+    "dist:launcher:mac": "npm run build && electron-builder --mac   --config electron-builder.launcher.json",
+    "dist:launcher:win": "npm run build && electron-builder --win   --config electron-builder.launcher.json",
+    "dist:launcher:linux": "npm run build && electron-builder --linux --config electron-builder.launcher.json",
+    "dist:admin:mac": "npm run build && electron-builder --mac   --config electron-builder.admin.json",
+    "dist:admin:win": "npm run build && electron-builder --win   --config electron-builder.admin.json",
+    "dist:admin:linux": "npm run build && electron-builder --linux --config electron-builder.admin.json"
+  },
+  "keywords": [],
+  "author": "Abdelrhman",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "electron": "^36.4.0",
+    "electron-builder": "^26.15.3",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "node-machine-id": "^1.1.12",
+    "png-to-ico": "^3.0.1"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "appId": "com.abdelrhman.fpa.launcher",
+  "productName": "Abdelrhman FP&A Launcher",
+  "copyright": "Copyright © 2026 Abdelrhman",
+  "extraMetadata": { "main": "dist/main.js" },
+  "directories": { "output": "release/launcher" },
+  "files": [
+    "dist/main.js",
+    "dist/main.js.map",
+    "dist/preload.js",
+    "dist/preload.js.map",
+    "dist/license-verifier.js",
+    "renderer/index.html",
+    "renderer/instapay_qr.png",
+    "node_modules/**/*",
+    "!node_modules/electron-builder/**/*"
+  ],
+  "extraResources": [
+    { "from": "backend-release/dist", "to": "backend/dist" },
+    { "from": "backend-release/frontend", "to": "backend/frontend" },
+    { "from": "backend-release/prisma", "to": "backend/prisma" },
+    { "from": "backend-release/prisma.config.ts", "to": "backend/prisma.config.ts" },
+    { "from": "backend-release/package.json", "to": "backend/package.json" },
+    { "from": "backend-release/node_modules", "to": "backend/node_modules" }
+  ],
+  "win": {
+    "icon": "assets/app.ico",
+    "target": [{ "target": "nsis", "arch": ["x64"] }],
+    "extraResources": [
+      { "from": "backend-release/dist", "to": "backend/dist" },
+      { "from": "backend-release/frontend", "to": "backend/frontend" },
+      { "from": "backend-release/prisma", "to": "backend/prisma" },
+      { "from": "backend-release/prisma.config.ts", "to": "backend/prisma.config.ts" },
+      { "from": "backend-release/package.json", "to": "backend/package.json" },
+      { "from": "backend-release/node_modules", "to": "backend/node_modules" },
+      { "from": "mariadb-dist", "to": "mariadb" }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Abdelrhman FP&A Launcher",
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": false
+  },
+  "mac": {
+    "icon": "assets/icon.png",
+    "category": "public.app-category.finance",
+    "target": [
+      { "target": "dmg", "arch": ["arm64", "x64"] },
+      { "target": "zip", "arch": ["arm64", "x64"] }
+    ],
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "darkModeSupport": true,
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "entitlements": "entitlements/mac.plist",
+    "entitlementsInherit": "entitlements/mac.plist",
+    "extendInfo": {
+      "LSMinimumSystemVersion": "11.0"
+    }
+  },
+  "dmg": {
+    "title": "Abdelrhman FP&A Launcher ${version}",
+    "contents": [
+      { "x": 140, "y": 200, "type": "file" },
+      { "x": 400, "y": 200, "type": "link", "path": "/Applications" }
+    ]
+  },
+  "linux": {
+    "icon": "assets/icon.png",
+    "category": "Office;Finance",
+    "synopsis": "Financial Planning & Analysis launcher",
+    "target": [
+      { "target": "AppImage", "arch": ["x64", "arm64"] },
+      { "target": "deb", "arch": ["x64", "arm64"] }
+    ],
+    "artifactName": "${productName}-${version}-${arch}.${ext}"
+  }
+}

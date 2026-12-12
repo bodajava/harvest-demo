@@ -1,0 +1,84 @@
+node_modules/
+dist/
+build/
+.next/
+out/
+.turbo/
+.vercel/
+coverage/
+test-results/
+playwright-report/
+
+# Desktop Wrapper build artifacts
+DesktopWrapper/bin/
+DesktopWrapper/obj/
+
+# Installer output
+installer/dist/
+dist/
+
+# Runtime bundles (downloaded during build)
+runtime/node/
+runtime/mariadb/
+mariadb/
+
+# App config files with secrets
+app.config.json
+*.key
+*.pem
+launcher/tools/issued-licenses.json
+launcher/tools/license-*.txt
+launcher/release/
+launcher/dist/
+
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+!backend/.env.example
+
+.agent/
+
+*.pdf
+
+.DS_Store
+*.log
+scratch/
+READ/
+.vercel
+
+backend/Enterprise_Test_Dataset/
+backend/frontend/
+backend/prisma/backups/
+prisma/backups/
+opencode.json
+
+# Test artifacts
+Test*.xlsx
+*_Upload_Test_Workbook.xlsx
+
+# debug/scratch files
+debug/
+tmp/
+test-*
+test-*/
+tmpscratch/
+
+# backend test/debug scripts
+backend/count.*
+backend/db-check.*
+backend/list-*.ts
+backend/parse-*.js
+backend/preview.json
+backend/test-*.ts
+backend/test-*.js
+backend/testexcel*.ts
+
+# backend import preview/result dumps
+backend/import*.json
+
+launcher/backend-release/
+launcher/mariadb-dist/
+
+# Database backups
+backups/

@@ -1,0 +1,56 @@
+{
+  "appId": "com.abdelrhman.fpa.admin",
+  "productName": "Abdelrhman License Manager",
+  "copyright": "Copyright © 2026 Abdelrhman",
+  "extraMetadata": { "main": "dist/admin-main.js" },
+  "directories": { "output": "release/admin" },
+  "files": [
+    "dist/admin-main.js",
+    "dist/admin-main.js.map",
+    "dist/admin-preload.js",
+    "dist/admin-preload.js.map",
+    "renderer/admin.html",
+    "node_modules/**/*",
+    "!node_modules/electron-builder/**/*"
+  ],
+  "win": {
+    "icon": "assets/admin.ico",
+    "target": [{ "target": "nsis", "arch": ["x64"] }]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Abdelrhman License Manager",
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": false
+  },
+  "mac": {
+    "icon": "assets/icon.png",
+    "category": "public.app-category.developer-tools",
+    "target": [
+      { "target": "dmg", "arch": ["arm64", "x64"] },
+      { "target": "zip", "arch": ["arm64", "x64"] }
+    ],
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "darkModeSupport": true,
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "entitlements": "entitlements/mac.plist",
+    "entitlementsInherit": "entitlements/mac.plist",
+    "extendInfo": {
+      "LSMinimumSystemVersion": "11.0"
+    }
+  },
+  "linux": {
+    "icon": "assets/icon.png",
+    "category": "Development",
+    "synopsis": "Abdelrhman FP&A license management",
+    "target": [
+      { "target": "AppImage", "arch": ["x64", "arm64"] },
+      { "target": "deb", "arch": ["x64", "arm64"] }
+    ],
+    "artifactName": "${productName}-${version}-${arch}.${ext}"
+  }
+}
